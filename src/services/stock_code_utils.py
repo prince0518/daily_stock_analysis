@@ -233,12 +233,15 @@ def _normalize_code_and_exchange(raw: str) -> tuple[Optional[str], str]:
         return text, ""
     explicit_parts = _split_explicit_exchange(text)
     explicit_exchange = explicit_parts[0] if explicit_parts is not None else ""
-    explicit_code = _normalize_explicit_exchange_parts(explicit_parts)
-    if explicit_parts is not None and explicit_code is None:
-        return None, explicit_exchange
     suffix_symbol = normalize_suffix_market_symbol(text)
     if suffix_symbol is not None:
         return suffix_symbol, explicit_exchange
+    explicit_code = _normalize_explicit_exchange_parts(explicit_parts)
+    if explicit_parts is not None and explicit_code is None:
+        return None, explicit_exchange
+    #suffix_symbol = normalize_suffix_market_symbol(text)
+    #if suffix_symbol is not None:
+        #return suffix_symbol, explicit_exchange
     if any(text.endswith(suffix) for suffix in _PRESERVE_SUFFIXES):
         return None, explicit_exchange
     us_symbol = normalize_us_hyphen_symbol(text)
