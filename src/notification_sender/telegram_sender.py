@@ -177,6 +177,14 @@ class TelegramSender:
             else self._convert_to_telegram_markdown(text)
         )
         fallback_text = plain_fallback_text if plain_fallback_text is not None else text
+        
+        try:
+            from opencc import OpenCC
+            _cc = OpenCC("s2twp")
+            telegram_text = _cc.convert(telegram_text)
+            fallback_text = _cc.convert(fallback_text)
+        except Exception:
+            pass
 
         payload = {
             "chat_id": chat_id,
